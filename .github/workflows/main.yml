@@ -1,0 +1,28 @@
+name: Build jar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Ekstrak zip
+        run: |
+          mkdir proj
+          for f in *.zip; do unzip -o -q "$f" -d proj; done
+      - name: Build
+        run: |
+          POM=$(find proj -name pom.xml | head -1)
+          mvn -B -f "$POM" clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PerlindunganVoice
+          path: proj/**/target/PerlindunganVoice-1.0.jar
