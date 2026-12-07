@@ -13,11 +13,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
       - name: Ekstrak zip
         run: |
           mkdir proj
           for f in *.zip; do unzip -o -q "$f" -d proj; done
+      - name: Set versi Paper 1.20.1
+        run: |
+          POM=$(find proj -name pom.xml | head -1)
+          sed -i 's/1.20.4-R0.1-SNAPSHOT/1.20.1-R0.1-SNAPSHOT/' "$POM"
       - name: Build
         run: |
           POM=$(find proj -name pom.xml | head -1)
